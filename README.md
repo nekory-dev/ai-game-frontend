@@ -1,6 +1,6 @@
 # ai-game-frontend
 
-[English](#english) | [한국어](#한국어)
+[English](#english) | [한국어](#한국어) | [日本語](README.ja.md)
 
 ## English
 
