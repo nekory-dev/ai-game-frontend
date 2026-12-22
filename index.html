@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="ko" style="background-color: #000001;">
+<head>
+    <!-- SPA 진입 HTML: 콘솔 출력 차단, PWA 메타, 서비스 워커 등록. 앱 본체는 /index.tsx -->
+    <meta charset="UTF-8">
+    <script>
+      // 가장 먼저 console 출력 차단 (error 는 유지)
+      (function() {
+        const noop = () => {};
+        window.console.log = noop;
+        window.console.debug = noop;
+        window.console.info = noop;
+        window.console.warn = noop;
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+    <title>AI Game</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" href="/icon-192.png">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <meta name="theme-color" content="#000001">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="AI Game">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body style="background-color: #000001; overflow: hidden;">
+    <div id="root"></div>
+    <!-- 서비스 워커 등록 (실패해도 무시) -->
+    <script>
+      window.process = window.process || { env: {} };
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+        });
+      }
+    </script>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>

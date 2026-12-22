@@ -1,0 +1,22 @@
+
+{
+  "short_name": "AI Game",
+  "name": "AI Game",
+  "description": "A text-based narrative game driven by an AI model.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "display": "fullscreen",
+  "theme_color": "#000001",
+  "background_color": "#000001"
+}
